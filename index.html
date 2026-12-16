@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GitHub &amp; Bitbucket Marp Preview</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2324292f'/%3E%3Cpath d='M7 22V10h3.5l5.5 7 5.5-7H25v12h-3.2v-7.2L16 21.5l-5.8-6.7V22H7z' fill='%23ffffff'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <main id="landing" class="landing" hidden>
+      <form id="previewform" class="preview-form">
+        <h1>GitHub &amp; Bitbucket Marp Preview</h1>
+        <p class="form-row">
+          <label for="file">Enter URL of the Marp Markdown file to preview:</label>
+          <span class="input-group">
+            <input
+              type="text"
+              id="file"
+              name="file"
+              placeholder="e.g. https://github.com/user/repo/blob/main/slides.md"
+              autocomplete="url"
+              spellcheck="false"
+              autofocus
+            />
+            <button type="submit">Preview</button>
+          </span>
+        </p>
+        <p class="hint">
+          or prepend to the URL:
+          <code><strong id="prefix-example">https://oscarhermoso.github.io/marp-preview/?</strong>https://github.com/user/repo/blob/main/slides.md</code>
+        </p>
+        <p class="try-example">
+          Supports GitHub, GitHub Gist, Bitbucket, GitLab, and raw Markdown URLs &middot;
+          <a id="example-link" href="?example.md">Try example slides</a>
+        </p>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+        <footer class="footer">
+          Inspired by <a href="https://htmlpreview.github.io/" target="_blank" rel="noopener noreferrer">htmlpreview.github.io</a>
+          &middot; Powered by <a href="https://marp.app/" target="_blank" rel="noopener noreferrer">Marp</a>
+          &middot; <a href="https://github.com/oscarhermoso/marp-preview" target="_blank" rel="noopener noreferrer">Contribute on GitHub</a>
+        </footer>
+      </form>
+    </main>
+
+    <div id="status-screen" class="status-screen" hidden>
+      <p id="status-message" class="status-message">Loading slides…</p>
+      <p id="status-detail" class="status-detail" hidden></p>
+      <a id="status-back" class="status-back" href="./" hidden>← Back to Marp Preview</a>
+    </div>
+
+    <div id="viewer" class="viewer" hidden>
+      <div id="slides-stage" class="slides-stage">
+        <div id="slides-container" class="marpit"></div>
+      </div>
+
+      <nav id="hud" class="hud" aria-label="Slide navigation">
+        <a id="hud-home" class="hud-btn" href="./" title="Open another file">← Home</a>
+        <div class="hud-nav">
+          <button id="hud-prev" class="hud-btn" type="button" aria-label="Previous slide" title="Previous slide (←)">‹</button>
+          <span id="hud-counter" class="hud-counter" aria-live="polite">1 / 1</span>
+          <button id="hud-next" class="hud-btn" type="button" aria-label="Next slide" title="Next slide (→)">›</button>
+        </div>
+        <div class="hud-actions">
+          <a id="hud-source" class="hud-btn" href="#" target="_blank" rel="noopener noreferrer" title="View source file">Source</a>
+          <button id="hud-fullscreen" class="hud-btn" type="button" aria-label="Toggle fullscreen" title="Toggle fullscreen (f)">⛶</button>
+        </div>
+      </nav>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
