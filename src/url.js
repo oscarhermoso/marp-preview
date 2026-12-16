@@ -104,11 +104,15 @@ export function resolveSourceUrl(inputUrl, pageUrl = 'https://example.com/') {
   // GitLab blob URLs
   // https://gitlab.com/{namespace...}/-/blob/{ref}/{path}
   if (host === 'gitlab.com' || host === 'www.gitlab.com') {
-    const match = parsed.pathname.match(/^\/(.+)\/-\/blob\/(.+)$/);
+    const match = parsed.pathname.match(/^\/(.+)\/-\/blob\/([^/]+)\/(.+)$/);
     if (match) {
-      const [, projectPath, rest] = match;
+      const [, projectPath, ref, filePath] = match;
+      const encodedProject = encodeURIComponent(projectPath);
+      const encodedFile = encodeURIComponent(filePath);
+      const encodedRef = encodeURIComponent(ref);
       return {
-        rawUrl: `https://gitlab.com/${projectPath}/-/raw/${rest}`,
+        rawUrl: `https://gitlab.com/api/v4/projects/${encodedProject}/repository/files/${encodedFile}/raw?ref=${encodedRef}`,
+        assetBaseUrl: `https://gitlab.com/${projectPath}/-/raw/${ref}/${filePath}`,
         sourceUrl: parsed.href,
         isGist: false,
       };
@@ -201,12 +205,13 @@ export async function fetchMarkdown(inputUrl, pageUrl = 'https://example.com/', 
   }
 
   const markdown = await fetchWithFallback(resolved.rawUrl, fetchImpl);
-  const urlObj = new URL(resolved.rawUrl);
+  const assetBaseUrl = resolved.assetBaseUrl || resolved.rawUrl;
+  const urlObj = new URL(assetBaseUrl);
   const filename = urlObj.pathname.split('/').pop() || 'slides.md';
 
   return {
     markdown,
-    rawUrl: resolved.rawUrl,
+    rawUrl: assetBaseUrl,
     sourceUrl: resolved.sourceUrl,
     filename,
   };

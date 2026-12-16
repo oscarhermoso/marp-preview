@@ -54,9 +54,12 @@ describe('resolveSourceUrl', () => {
     expect(res.rawUrl).toBe('https://bitbucket.org/team/repo/raw/main/talk.md');
   });
 
-  it('rewrites GitLab blob URLs to raw URLs', () => {
-    const res = resolveSourceUrl('https://gitlab.com/group/sub/repo/-/blob/main/slides.md');
-    expect(res.rawUrl).toBe('https://gitlab.com/group/sub/repo/-/raw/main/slides.md');
+  it('rewrites GitLab blob URLs to CORS-enabled v4 API with raw asset base URL', () => {
+    const res = resolveSourceUrl('https://gitlab.com/group/sub/repo/-/blob/main/docs/slides.md');
+    expect(res.rawUrl).toBe(
+      'https://gitlab.com/api/v4/projects/group%2Fsub%2Frepo/repository/files/docs%2Fslides.md/raw?ref=main',
+    );
+    expect(res.assetBaseUrl).toBe('https://gitlab.com/group/sub/repo/-/raw/main/docs/slides.md');
   });
 
   it('rejects unsupported protocols', () => {
