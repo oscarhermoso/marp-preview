@@ -11,7 +11,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@marp-team/marp-core": "^4.4.0"
+    "@marp-team/marp-core": "^5.0.2"
   },
   "devDependencies": {
     "vite": "^6.2.0",
